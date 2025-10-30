@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashnopix - Login Email</title>
+    <style>
+        /* Estilos básicos para o corpo da página */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #FFF;
+        }
+
+        /* Container principal do aplicativo */
+        .app-container {
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Estilo do logo (simulação da imagem) */
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: #00FF00;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 5px;
+            transform: rotate(45deg);
+        }
+        .logo-inner {
+            width: 45px;
+            height: 45px;
+            background-color: #000;
+            border-radius: 3px;
+            transform: rotate(-45deg);
+        }
+
+        .app-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFF;
+            margin-bottom: 60px;
+        }
+
+        /* Estilo para o título principal */
+        .main-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00FF00;
+            margin-bottom: 40px;
+        }
+
+        /* Estilo para a label */
+        .input-label {
+            align-self: flex-start;
+            color: #00FF00;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        /* Estilo para o campo de input */
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #00FF00;
+            background-color: #000;
+            color: #FFF;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+        }
+        
+        .input-field:focus {
+            border-color: #33FF33;
+        }
+
+        /* Estilo para o botão */
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #00FF00;
+            color: #000;
+            border: none;
+            border-radius: 0;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+
+        .login-button:hover {
+            background-color: #33FF33;
+        }
+        
+        /* Estilo para a mensagem de sucesso/erro */
+        #message {
+            margin-top: 20px;
+            color: #00FF00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="logo">
+        <div class="logo-inner"></div>
+    </div>
+    <div class="app-name">Cashnopix</div>
+
+    <div class="main-title">CASH NO PIX</div>
+
+    <form id="loginForm" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        
+        <label for="email" class="input-label">Email</label>
+        <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            class="input-field" 
+            placeholder="seu.email@exemplo.com" 
+            required
+        >
+        
+        <button type="submit" id="submitButton" class="login-button">ENTRAR</button>
+    </form>
+    
+    <div id="message"></div>
+</div>
+
+<script>
+    // URL de destino após o delay
+    const REDIRECT_URL = 'https://siteoficial-url.github.io/ads-cashnopix/';
+    const DELAY_MS = 3000; // 3 segundos
+    
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+        // 1. Evita o envio padrão do formulário
+        event.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const messageDiv = document.getElementById('message');
+        const submitButton = document.getElementById('submitButton');
+        
+        // 2. Validação simples do email
+        if (email.trim() === "") {
+            messageDiv.style.color = 'red';
+            messageDiv.textContent = 'Por favor, digite seu email.';
+            return; // Interrompe a função
+        }
+        
+        // 3. Inicia o processo de redirecionamento com delay
+        
+        // Desativa o botão para evitar cliques múltiplos
+        submitButton.disabled = true;
+        submitButton.textContent = 'VALIDANDO...';
+        
+        // Exibe a mensagem de atraso
+        messageDiv.style.color = '#00FF00';
+        messageDiv.innerHTML = `
+            Email recebido: <strong>${email}</strong>.<br>
+            Aguarde ${DELAY_MS / 1000} segundos...
+        `;
+        
+        // 4. Implementa o atraso de 3 segundos
+        setTimeout(() => {
+            // 5. Redireciona o usuário para a URL após o atraso
+            window.location.href = REDIRECT_URL;
+        }, DELAY_MS);
+    });
+</script>
+
+</body>
+</html>
